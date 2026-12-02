@@ -1,0 +1,810 @@
+{
+  "generated": "2026-12-02T10:56:54+00:00",
+  "previous_generated": "2026-11-01T17:56:58+00:00",
+  "macro": {
+    "boc_policy_rate": {
+      "label": "BoC overnight rate",
+      "unit": "%",
+      "date": "2026-11-30",
+      "value": 2.5,
+      "chg_3m": 0.25,
+      "chg_12m": 0.25,
+      "source": "Bank of Canada V39079"
+    },
+    "goc_2y": {
+      "label": "GoC 2-yr yield",
+      "unit": "%",
+      "date": "2026-11-30",
+      "value": 3.3,
+      "chg_3m": 0.29,
+      "chg_12m": 0.89,
+      "source": "Bank of Canada BD.CDN.2YR.DQ.YLD"
+    },
+    "goc_10y": {
+      "label": "GoC 10-yr yield",
+      "unit": "%",
+      "date": "2026-11-30",
+      "value": 3.7,
+      "chg_3m": -0.03,
+      "chg_12m": 0.56,
+      "source": "Bank of Canada BD.CDN.10YR.DQ.YLD"
+    },
+    "cad_cpi_yoy": {
+      "label": "Canada CPI y/y",
+      "unit": "%",
+      "date": "2026-10-01",
+      "value": 2.0,
+      "chg_3m": -0.3,
+      "chg_12m": -0.9,
+      "source": "Bank of Canada ATOM_V41693242"
+    },
+    "cad_cpi_trim": {
+      "label": "Canada CPI-trim",
+      "unit": "%",
+      "date": "2026-10-01",
+      "value": 1.8,
+      "chg_3m": -0.1,
+      "chg_12m": -1.2,
+      "source": "Bank of Canada CPI_TRIM"
+    },
+    "usdcad": {
+      "label": "USD/CAD",
+      "unit": "",
+      "date": "2026-12-01",
+      "value": 1.4265,
+      "chg_3m": 0.037,
+      "chg_12m": 0.029,
+      "source": "Bank of Canada FXUSDCAD"
+    },
+    "us_10y": {
+      "label": "US 10-yr Treasury",
+      "unit": "%",
+      "date": "2026-11-30",
+      "value": 4.93,
+      "chg_3m": 0.18,
+      "chg_12m": 0.91,
+      "source": "FRED DGS10"
+    },
+    "us_curve": {
+      "label": "US 10y-2y spread",
+      "unit": "%",
+      "date": "2026-11-30",
+      "value": 0.19,
+      "chg_3m": -0.22,
+      "chg_12m": -0.36,
+      "source": "FRED T10Y2Y"
+    },
+    "us_unemployment": {
+      "label": "US unemployment",
+      "unit": "%",
+      "date": "2026-10-01",
+      "value": 4.1,
+      "chg_3m": 0.0,
+      "chg_12m": -0.4,
+      "source": "FRED UNRATE"
+    },
+    "sahm": {
+      "label": "Sahm recession indicator",
+      "unit": "pts",
+      "date": "2026-10-01",
+      "value": 0.0,
+      "chg_3m": 0.03,
+      "chg_12m": -0.43,
+      "source": "FRED SAHMREALTIME"
+    },
+    "hy_spread": {
+      "label": "US high-yield spread",
+      "unit": "%",
+      "date": "2026-11-30",
+      "value": 3.6,
+      "chg_3m": 0.97,
+      "chg_12m": 0.68,
+      "source": "FRED BAMLH0A0HYM2"
+    },
+    "vix": {
+      "label": "VIX",
+      "unit": "",
+      "date": "2026-11-30",
+      "value": 21.96,
+      "chg_3m": 7.04,
+      "chg_12m": 5.61,
+      "source": "FRED VIXCLS"
+    },
+    "wti": {
+      "label": "WTI crude",
+      "unit": "US$",
+      "date": "2026-11-24",
+      "value": 82.24,
+      "chg_3m": -1.66,
+      "chg_12m": 23.13,
+      "source": "FRED DCOILWTICO"
+    }
+  },
+  "regime": {
+    "rates_falling": {
+      "on": false,
+      "why": "BoC rate +0.25 pts over 12 mo; 2-yr GoC +0.29 over 3 mo"
+    },
+    "rates_rising": {
+      "on": true,
+      "why": "2-yr GoC +0.29 pts over 3 mo (>+0.25 = rising); 10-yr -0.03"
+    },
+    "inflation_high": {
+      "on": false,
+      "why": "Canada CPI 2.0% y/y (>3% = high)"
+    },
+    "recession_risk": {
+      "on": false,
+      "why": "Sahm 0.0 (>=0.3 warns), US curve 0.19% (<0 = inverted)"
+    },
+    "curve_steepening": {
+      "on": false,
+      "why": "US 10y-2y 0.19% (-0.36 over 12 mo)"
+    },
+    "credit_stress": {
+      "on": false,
+      "why": "HY spread 3.6% (>5% or +1 pt in 3 mo = stress)"
+    },
+    "risk_on": {
+      "on": false,
+      "why": "VIX 21.96, HY spread 3.6%"
+    },
+    "oil_high": {
+      "on": false,
+      "why": "WTI US$82.24 (>85 = high)"
+    },
+    "usd_strong": {
+      "on": true,
+      "why": "USD/CAD 1.4265 (>1.38 = strong USD)"
+    }
+  },
+  "themes": [
+    {
+      "key": "banks_financials",
+      "label": "Canadian banks & financials",
+      "vehicles": [
+        "ZEB.TO",
+        "XFN.TO"
+      ],
+      "score": 2.82,
+      "news": {
+        "articles": 45,
+        "span_days": 27.1,
+        "per_day": 1.7,
+        "momentum": 5.69,
+        "tone": 0.82
+      },
+      "macro_reasons": [
+        "+1 rates rising"
+      ],
+      "headlines": [
+        {
+          "title": "2 Bank Stocks to Buy for Dividend Growth in 2027 - The Globe and Mail",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNczdpTm5QWWo5emljS3huMGdvand1M3Q3QUxwN1dFM2NocUNHT1dQX3RrSjZyeVMwZklOMjRWWVFQLWl1eFpySUR0TzV6S0Y4R1JQdHAtVTBpaWZYLW8xQXZoZ1JxSnE2WDU4bkIzZ082UVpNZmZfb0Mtc2piemx2U3hxSmdhOEs5VlIwTzdOUklBeDVvSVZvSXV5VDY0UGF1NnAxWUluZzgwaVdlWmlBRGozY05wQVo1YUxoblhXYzZqTmVQS1B3NTM5R3R5TTQ?oc=5",
+          "source": "The Globe and Mail",
+          "published": "2026-12-01T21:41:43+00:00"
+        },
+        {
+          "title": "Canadian financial close: C$ firm Tuesday - Country Guide",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTzNHNkRDOU42VzVGR0NldUxMVzBNWlJLQk93WkpQZmVCdUdPMDZGYk5zWTJWWG5wd3gxT2JsVWQ3Y0ZzaUJKUWFhTF9USmdfZFFGcUg4a3p1U1d0UUFTVjFrM29VcHhYcVNQQ2RpOVJHWk96eVVKWGluazRmZUxzckh3VHZ6dzFxQUIwZGRB?oc=5",
+          "source": "Country Guide",
+          "published": "2026-12-01T21:09:11+00:00"
+        },
+        {
+          "title": "Canada\u2019s Big Banks Set to Round Out Strong Year - WSJ",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQd05NMkV4Y2lJYzBsSGg3RFFOYVhXVFh1LUR6eDM3bkhYVTlIQnJBQzdzajVReEtTelYwNDJOVzNoZzFWYUdZZGhvNkpmZFdFdXpOQk4wRlNOODVuRmNqYThsTWZzdDk2OTVwTmx1NFF4UWJZNElPOXlWb0RXV0xzUTRQbWRKTFhFTTdLU2dDMkF3WkttMWVjRFhIMGpWc3Q1?oc=5",
+          "source": "WSJ",
+          "published": "2026-12-01T18:01:00+00:00"
+        },
+        {
+          "title": "S&P/ TSX Composite Gains 0.47% as Energy Shares Lead - ad-hoc-news.de",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOUlmYVRMVTFoVDg2ZGhlZVJOVDZFRmZVQUVpdzZvNXBZVmt5UnFvMUgzcnBuM3lFQ3J6OGhqWEszaE4yUGV2UEFiWkFRbjdyMUx0NjZISnhzbDB3Y2JPZ015bVY5UzN0ckJDQ296RlBKRjB4MU9YU0MyTWNKaFRnRTRtSm9SMlU4Szh0N2ljdTdSNTZlVTNmcnpHbVVjQ0xzUXJvbmhFblhiZWxwT0NYYkln?oc=5",
+          "source": "ad-hoc-news.de",
+          "published": "2026-12-01T17:55:07+00:00"
+        },
+        {
+          "title": "TSX Stays Green Thru Noon - The Globe and Mail",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZnpSSnFfYl9KeVZOZC1aNDMtQm12N09hR1lVVHlEVEEzSzVxckJTN21xNE5ZazFrVFhDQTV2UjJXMjVpUkZpVDE0Zlc0TUN3Mm52RjhfcDZXVXNocHlmTE5ObE44YlI2enRpY3ZnaUF4eWVCWlRzNlBRalZXUXJvbU5BanNQeVI0cVRNMnF4cXFua2gza1RrUFd3ZnREMkRxUXFpUmVEWTFaN2ZmSUlZ?oc=5",
+          "source": "The Globe and Mail",
+          "published": "2026-12-01T17:13:54+00:00"
+        }
+      ],
+      "rank": 1,
+      "prev_rank": 4,
+      "signal": "Overweight candidate"
+    },
+    {
+      "key": "nuclear_uranium",
+      "label": "Nuclear & uranium",
+      "vehicles": [
+        "CCO.TO",
+        "HURA.TO",
+        "URNM"
+      ],
+      "score": 1.71,
+      "news": {
+        "articles": 100,
+        "span_days": 28.1,
+        "per_day": 3.6,
+        "momentum": 8.43,
+        "tone": 0.71
+      },
+      "macro_reasons": [],
+      "headlines": [
+        {
+          "title": "Skyharbour Partner Company Purecore Outlines Targeted Exploration at Athabasca Basin Uranium Project - Streetwise Reports",
+          "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNdEhLWHBPSG5keDZ4YlNSMmI2MGU0ZHNHaGxpV0REZVZzc3NuazZXa040R1lsWHFnRDFvVENhQ2J2eWd1bkZ0eEVYVEQ1LTFjM1lkVHVPZm5CTFhjMWQ3eEoybkZudUFuTzVDeWRYZ2hIYXhnQUdxVklXejVLRUlYaDVfaUQwb0NURVpyQ21UUDhmWGdHVzZiajk3R2dKN1djS1d2Ql9NZEZ4cjdfZHNBM2hxeTNLUmgxTkthSklVYk5HRmgzSzRabVVzRjlsZkwwcFc5OE15UmxnMnp2dmVTTm16U3lmRFRfX0hYaFBQVQ?oc=5",
+          "source": "Streetwise Reports",
+          "published": "2026-12-02T10:41:15+00:00"
+        },
+        {
+          "title": "YCA: Uranium holdings and NAV advanced as supply constraints and nuclear demand strengthened - TradingView",
+          "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQZ1lETnJHMFhPS1RlNjIxTE1rM0JWVjBtd1gycHJzb0NEUWowZFlMZnJpbnJaYXBSOHFHZUJSeWViVkt5TlJHa25rUTFxMTJvZEdzNmVkeHViQUZ6ZjFBRmlaaEJ4aXhnQ0VpWWh2bmxaeXZJRjZrejdYT0pyVEtRNl9UVWlKaEdDSEtER2VTNlg4eGxsMzB0OW0yVjJ4bHVPZWxzTW1jYXBHXzJoZUFiOWpaSF82bERlZDBWa3E1QkVRRGN4dmhTenZqRnR2RUNQTGlDYnlueGJXTjlHYWtIdDQ2VGFST1dKcTNsZ2hoRGNMclJQUnJkdnJUWDFSU3FkdFFWOA?oc=5",
+          "source": "TradingView",
+          "published": "2026-12-02T07:01:00+00:00"
+        },
+        {
+          "title": "Cyberattack Halts Uranium Mining at US Facility - Tasnim",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUDBLWVdGU0xSdHZBd2MzQUVqUFZrcVQzUElta1dtRDZRbm1SZU9zeGF6ZUk4X0NaUDlQQTN0QWVpNVNDZDMwNVVHUDljSE9FQ3VVVi04T3JEdFZTN1V6ajA0UUZHSlZaTFZIVWF1RTl6VGJCZmJ4S3FXYnVwYWk2R1FfUWdVMGNxdEg2U3I2Ym5Lbk5CRnJ2SUtnUTBtbktSa3fSAacBQVVfeXFMT180a1V5WWhZbWZDTXhKWUJLclJlMEFTSFVFS25Oc00tVVdJTkF6bVZJMUpySy1jb0dZQncwWDFyTURFbDdzbVpTYXVtTHA0U0x3Q3dzeVR1ZmQtUVV1VUNfU1k0WFEwc1NjWjJsN182cU9DM3E5MnhUdDZyU2x6VDNzS3ZDRVV0WmNDeFlfLVZsMEpRMUhXTG5DdjZSWnBOdVBfekVib3M?oc=5",
+          "source": "Tasnim",
+          "published": "2026-12-02T06:18:41+00:00"
+        },
+        {
+          "title": "Peace River nuclear power plant frequently asked questions & concerns addressed - EverythingGP",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUzNPSTZkNnNLQ0RBOGxKWjRIczVIQ1V1OUtrM1FQa3d4NGY1NnZsNENDOF80TDBNTG55WGNQT1BSMlBuRUtYYkhraElCdnVrTnBOeWU3MWtjNzloTVQ4SktNS3hsbHdCaWF4bHVrZFhJZG15eENfR3JsWVZ1VUxocnlDbi1KZVZNSm9reUR3X2JmVDV2Y1BvT1lFaWJUX1QtWjg4MWFacmx5ZW1YeGhfMjFfSVY?oc=5",
+          "source": "EverythingGP",
+          "published": "2026-12-02T06:16:59+00:00"
+        },
+        {
+          "title": "Opinion | Taiwan joins the global nuclear power revival - The Washington Post",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZEQ3YVdpQlltM0QxT0JNVmtMbDhNaUJJOUs0NkdCSlZoZmRGTkFrck1VRFU4OS1GX0NLZlJzVkNZR05tck1scldsR3Vkem9jMWpWUi16eVVUTW5ubm1lOU9ELVVSb0JtdVdtZlpYZ1pjUDRZYU1kMl83Q2VCMlRMaXBXWHhTRVdicUVPVVByeVhqN0tXdTFFYVBLVW5SQ2l2MUZ2SWZPNGgzUkRsUzhHRmZaNTdlQQ?oc=5",
+          "source": "The Washington Post",
+          "published": "2026-12-02T02:03:49+00:00"
+        }
+      ],
+      "rank": 2,
+      "prev_rank": 2,
+      "signal": "Watch"
+    },
+    {
+      "key": "cybersecurity",
+      "label": "Cybersecurity",
+      "vehicles": [
+        "CIBR",
+        "HACK"
+      ],
+      "score": 1.67,
+      "news": {
+        "articles": 67,
+        "span_days": 29.1,
+        "per_day": 2.3,
+        "momentum": 1.73,
+        "tone": 0.88
+      },
+      "macro_reasons": [],
+      "headlines": [
+        {
+          "title": "Zacks Industry Outlook Highlights Vertiv, TD SYNNEX and Jack Henry & Associates - TradingView",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPTVJYRE5LR2NqOEJUWEZXQUVRbW9sWGJVY2VVeWJvZEZqR2FVRVJWWUhDdHhhOXkyNUkxMFZMaXZ6Vmw0Z2N2RkNpRHpVQVNvQUpDcThlUWMwczR2SUlXZDg5WVdDSUVFMTlUaHFSZWg2WVR2R1ZFQ2htaVQwb1JmTk5QbzVnd29WaGVqck1IRE1JM3cyQ2FTVXNLdDRQNUh4cEdKZEcwMWk3Zk51d3E0T1JMeElQSWhiNGsyMzRzZ2U4VGNEWjNfa0FWajQ?oc=5",
+          "source": "TradingView",
+          "published": "2026-12-02T07:48:00+00:00"
+        },
+        {
+          "title": "PwC: AI Security Is India\u2019s Biggest Cyber Preparedness Gap Despite Rising Budgets - CIOL",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbE53Y1habEc2QXBRVDk4eVFaaTZ3dkR6Q25BNWZTa0JfV210cTk3UDY5OTJ6QlJQd0hqa1UtRTB3b0xBdjRIenp4SmJiNlRkTW8zLWJOOXdFdjFabE1GajQ1c2lyc3BDSDlKMTYyUnNNMzhUN0xXLWF1OUwtcVNqa1p2X3dzV3N5MF8yeXhyMlQzTmM1Q0RV0gGXAUFVX3lxTE9sTndjWFpsRzZBcFFUOTh5UVppNnd2RHpDbkE1ZlNrQl9XbXRxOTdQNjk5MnpCUlB3SGprVS1FMHdvTEF2NEh6enhKYmI2VGRNbzMtYk45d0V2MVpsTUZqNDVzaXJzcENIOUoxNjJSc00zOFQ3TFctYXU5TC1xU2prWnZfd3NXc3kwXzJ5eHIyVDNOYzVDRFU?oc=5",
+          "source": "CIOL",
+          "published": "2026-12-02T03:55:37+00:00"
+        },
+        {
+          "title": "Okta (NASDAQ: OKTA) stock price forecast: AI growth and earnings outlook - Beinsure",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNX1N3dS1PQm5yTXFWWFc5STVSSGNVRWVaSm91VVFySnR2RnY5VkFpZnBodEJwY2RKTlp4T2NIb2VXSXZmRGthbC13ZXptRkRDbUJRemVWMEkzZUNWQS1MbTRTTVNRMklUN0lrWlo4eU5HWThQTElnTFFHRjlIdGNsNkRubFFaR1pRcDJJ?oc=5",
+          "source": "Beinsure",
+          "published": "2026-12-02T00:26:12+00:00"
+        },
+        {
+          "title": "Okta Drops 10% Despite Earnings Beat on Weak Guidance - The Tech Buzz",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRXFocGhUNmpSR2xUU21QMFRLaElmRjBsUkNDc2l3RFVoUW9XcEpCZHV1blBWWlI4T0Z3WmVWRjhMMElqTThGLXptcno5ZlZrM1QwYzQwLVlHaXMzQjBSUkVQNlBGbG5hOUFIdjQyS01WSXpySFppV1dleTRzZmJiVGxOT205ZFk1dC1hbTV3?oc=5",
+          "source": "The Tech Buzz",
+          "published": "2026-12-01T21:36:13+00:00"
+        },
+        {
+          "title": "AI Itself Is An Underestimated Enterprise Security Risk: Barracuda CEO Rohit Ghai - BW Businessworld",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbVBXUnhpejR6RzNsT01kN0ZoTkJQN3JjNGZJTENQZGNER25jN2UzS1BXdGpTYXRnNW9iY1hDS0k2MG1ZbEhaTXdldFN2TFpTRWU2cDhBdHBHRzFRRWZ5Nkk2VGdCSlBZR1FKN1RJZ2pGa183anctWXNRMGlseERMdzFzZFlONE5VaW9wMVVFRHNuSHBGR282V1VMOGVXUnNTbUlrVGdSVFduaWFqWERTRHdCX3VObTZaY2V5bGNVNk9rdw?oc=5",
+          "source": "BW Businessworld",
+          "published": "2026-12-01T19:30:05+00:00"
+        }
+      ],
+      "rank": 3,
+      "prev_rank": 3,
+      "signal": "Watch"
+    },
+    {
+      "key": "power_grid",
+      "label": "Power generation & grid build-out",
+      "vehicles": [
+        "ZUT.TO",
+        "BEP.UN.TO",
+        "GRID"
+      ],
+      "score": 0.88,
+      "news": {
+        "articles": 100,
+        "span_days": 29.1,
+        "per_day": 3.4,
+        "momentum": 7.6,
+        "tone": 0.88
+      },
+      "macro_reasons": [
+        "-1 rates rising"
+      ],
+      "headlines": [
+        {
+          "title": "Solar Power Shifts Grid Management to 330 Days a Year - \uc870\uc120\uc77c\ubcf4",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVG5LTk16Z1ByQVdYaW1hYi04LUVCdVRxaXBtRjhicEZTcEVYdFJOUU9lQlRJSV9mbDZkN0I4NGlRT2dPc3J3enNPQ19na0JtbkpCalNtdVB0TWltTUZudEMzcWlLNUlLbFBvcjUzSGswckhZdlBoOGpEUE9WX043LW9ncnh5bzJ1?oc=5",
+          "source": "\uc870\uc120\uc77c\ubcf4",
+          "published": "2026-12-02T09:32:27+00:00"
+        },
+        {
+          "title": "Electricity Demand Could Surpass Winter Record If Snow Covers Solar Panels - \uc870\uc120\uc77c\ubcf4",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTG0zaHV1TDl4eVVMR1pnMjNpZW5BQ3c2NTl5UlcwWWFZQUNPd0lGaWZjUzgwOVIyOTdwdzJSVlhhWlNwQUJpdVcyZm9hVHZ2XzQ2bkJOcWRhX2s1Z1hYRHJoOE1UZ3hZTmEyRnFrREV2MEJzeFFXOGhCT1JmQmVfY3JsZGlSZnU5?oc=5",
+          "source": "\uc870\uc120\uc77c\ubcf4",
+          "published": "2026-12-02T06:47:34+00:00"
+        },
+        {
+          "title": "Pakistan Activates $145 Million SCADA-III Project to Modernise National Power Grid - Energy Update",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOc3lRRnBpMVYtMXlsNTdvdFpYZmdRS0VIT2Ita2JFNnRDbmp2Q2pfOG9mRDlpTWpmY3JXTTdvWms2Y3ZKdFNjUENlNEg1WXV0b0t0ZF9PNVBGME1XOEloVW14OWlVMnJ4UVpsVmRFNTN0ZGJFbjk3RmxjNC1fLWhkUVFKN0ZMVm80NG9QVW5pNHpnZS1XZjhWZWlNOGdSRDREU19yZFlBUjdJZ0RrVlFvQWxCM20?oc=5",
+          "source": "Energy Update",
+          "published": "2026-12-02T06:33:38+00:00"
+        },
+        {
+          "title": "Jeju Island Re-Tenders 2.37GW Chuja Offshore Wind Project - \uc870\uc120\uc77c\ubcf4",
+          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcEtDQkUyNDV6MGp2ZXBZSG9PRGtMSTY0bi10WTh6Y3BpLVVWS2p5VkFTVHRWWWtvNGNqaFR3aVV4aV9XY2dRTjJUZFc5X0hqT0dBZC1RNkZoM3hvZ2xPbWNBdFVLbUp1YTVYSXlkX0ZPOEo2YlBEWHphQld0N1NWTmVPd3J2Ymp2?oc=5",
+          "source": "\uc870\uc120\uc77c\ubcf4",
+          "published": "2026-12-02T05:52:54+00:00"
+        },
+        {
+          "title": "Could Europe\u2019s AI boom drive up your energy bills? - Euronews.com",
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPQ040X2lGYThma3F4bFYyekpoT1dkcnhkTEpmU3Y2M2JZUEM3RjBJWmQwU21fMWdVWkM4V0RJMC03SERoYnN6OXQ4ZHA0S2RaeUNnSEc3LVZLZUhaelRtOE1iMzk0OE9CT2gzdlgzSV9tbWdxbzdWeEFGRmY0ZmNrcEdBUkVCeXFpSEI1RVZ6SGpRM1ZPUFRYRHFYWTBaTFJ4MXdnaHFEYU82amV1WS1FTm5YR0dVdW5oVmdFT2N3?oc=5",
+          "source": "Euronews.com",
+          "published": "2026-12-02T05:02:41+00:00"
+        }
+      ],
+      "rank": 4,
+      "prev_rank": 7,
+      "signal": "Watch"
+    },
+    {
+      "key": "agriculture_food",
+      "label": "Agriculture & food security",
+      "vehicles": [
+        "NTR.TO",
+        "COW.TO",
+        "MOO"
+      ],
+      "score": 0.47,
+      "news": {
+        "articles": 100,
+        "span_days": 29.1,
+        "per_day": 3.4,
+        "momentum": 6.63,
+        "tone": 0.47
+      },
+      "macro_reasons": [
+        "-1 usd strong"
+      ],
+      "headlines": [
+        {
+          "title": "President: Kazakhstan extends ban on private ownership of farmland until 2031 - Qazinform",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPamJHM3Bmd01LUHl2cU8xdjRacUF4REx3SV9FN1BhcWNULWVySkZyajlXNzJJM3BSMHN6T0IzeC16T0tGVWtMcV82ZmxrQ1dqTUJJaVoxVy0wTm4xblZ0a0RqY2psTzRwUzhKV3hXWXF4X0I1c2cxZmNYbUJkMW5uTXFWOS1WLXY3QVd0aEJxUzJ3bk40dTRmeDcyaWpzNGExLWJJall3bXg2YWktOGhR0gGvAUFVX3lxTE11Yld6MkJSUlZqWU5FVU5QMGJtczFOc3BFUVozYUVhWEpYWHhGenJxVFBJNEVmXy1RQkxCQ09zcWZxRmZ0dndnTVJhQXp4dmRDU0VTMjdjM2pQNE1JZUg2RVc0U1B6UnFxSGhMazVUR0EwRy0xNE5vRXN5UmlRUUk0Ty1NSGJEempZbVVDblV0QXVGekw5M0dwWGxXTklkSVdEdWNlZ3R2X3dMQndLWVk?oc=5",
+          "source": "Qazinform",
+          "published": "2026-12-02T10:34:55+00:00"
+        },
+        {
+          "title": "The World Has a Fertilizer Crisis. These Farmers Have a Solution. - The New York Times",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUTBoNzMzbExSd19RdXk0RWdLMURYS2puUXZCN3lPSGdmMl9oR1hkMU13UUpPcFFpc2FjZ194Z2NqaF81cC1kNnFaT25YZkxEU3kwY0NGbWdrTVdfbTZCcFhJeTYyN19WUVhKYWtaMS1udlF5eDJxczhXN3dFcHdKRXRCQUp3ZFQwQ1E?oc=5",
+          "source": "The New York Times",
+          "published": "2026-12-02T10:01:12+00:00"
+        },
+        {
+          "title": "Nutrien outlines three-year plan - World Fertilizer",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZzMwOWhhdzVMelNBMDhwVnV4d2oyU1RvaTh6Nmo1d2p2VENSUFhhbFF5bVNzMW51N0RFS3pfRFNMSk5UM3RwUy11Ul8xMlczOUdyUXFwR1lZSzYxOWpfR0tQZm9VUVFKNjNKT0plZ2dQU2FXQWJUWURpbE5FR1lXLV9uNFpzcFJNaGtj?oc=5",
+          "source": "World Fertilizer",
+          "published": "2026-12-02T09:17:12+00:00"
+        },
+        {
+          "title": "Everyone Wants Food Security, But Who Is Producing The Food? - Wealth Briefing",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVjhlbjRBZ3V2T3dBMTJzaWNFS0ljRXNfbmdMS0VwNVBPY1V0QVJKdHYtMEdCZVdwOFBDcW9nN3dUMFN6a1ota21adVRpMWNYWmd4V09WN0M4bkpucUlGRlUzYnFzeEwwTXNOeEpfdDdKS3c4T0NfcUNQY3dVRGxhbWo1MWtwMVRLT1ZzVzg2VFdmZ09yb2dkRTVUV01paHJlVEtiTXRCemJGcldwVkJQcERROA?oc=5",
+          "source": "Wealth Briefing",
+          "published": "2026-12-02T08:00:05+00:00"
+        },
+        {
+          "title": "Breakthrough in gene-edited corn could strengthen global food security - University of Hawaii System",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9LTndNVjZ4LTFuVFpTWE9JclVzLXhzaFRnTFd4dDA3aUxBNTlvbTBmYWV6VVVIMUZXVExtT0pmS2hTWUVMcDJYQXhYV1MwaXpRNnJGcGd5MTV1eUNxb1Y2UE04ZUpnZnM?oc=5",
+          "source": "University of Hawaii System",
+          "published": "2026-12-01T23:52:13+00:00"
+        }
+      ],
+      "rank": 5,
+      "prev_rank": 5,
+      "signal": "Avoid / underweight"
+    },
+    {
+      "key": "infrastructure_defence",
+      "label": "Infrastructure & defence spending",
+      "vehicles": [
+        "ZGI.TO",
+        "CAE.TO",
+        "ITA"
+      ],
+      "score": 0.47,
+      "news": {
+        "articles": 36,
+        "span_days": 27.1,
+        "per_day": 1.3,
+        "momentum": 1.1,
+        "tone": 0.33
+      },
+      "macro_reasons": [],
+      "headlines": [
+        {
+          "title": "Canada's Billions in Defence Spending Face Wartime Readiness Test - Dosya Haber",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRlg0cG9uX094c3ZhZUJyLTdDa3pUbC15YWN6WDU3Ri1FX2xlV212X0U0QnJVNXRyelg5NWZDSVRSdW1wT183ejl3RDllVkFXWEZjRnZvUXdqUkJfWTZxbFh4b25abE5WSzN4NkMwUG0tUlc4OHdid1BTdmtoUE5XbThQczZkTUl6b0dFYS1udEN4MVdVLU5GOE5FZndwSGhOY1FubnFIQ3o2clVC?oc=5",
+          "source": "Dosya Haber",
+          "published": "2026-11-29T01:37:37+00:00"
+        },
+        {
+          "title": "Canada Is Boosting Defence Spending \u2013 The TSX Stock Worth Buying Now - The Motley Fool Canada",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRjIxVW1pVkJXXzVQODdMQTc0MnpITjByblA5LVJzd3E5Ump6UUg3b1RRUTJEbWFzRFAtWGJaYl9LZ00teFJyWGdBM29yVjl3LU9rREhpU3NYbUVHclQ5NVN6VkFTdDV0Y0lka205Znk4d01NY0VvR29LQ0ktOEhoRlgzM2ZnbVNaWFloajJ6UlYzMTRRMUtVcktTdU9ra2c?oc=5",
+          "source": "The Motley Fool Canada",
+          "published": "2026-11-27T15:30:00+00:00"
+        },
+        {
+          "title": "Where Canada's defence dollars actually go - Money.ca",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQR2ZkV1hkOWhrSk9uOFc1SGNLTjN6UU55UTh6TlpkWFhRenRlNlItRVdVa2ZrVXJrTDFnclB5ZlJPdWVDSUhhWTVTSnludGsxbFRhcTNUSnFaZ0hCZU1Sa2psbTFrNmJGY0E0TC05QWlFSW1tVXVPMDI5eWs0NG5nSUpyRQ?oc=5",
+          "source": "Money.ca",
+          "published": "2026-11-27T12:38:47+00:00"
+        },
+        {
+          "title": "Canada\u2019s Defence Spending - CTV News",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5UNVhCOWp0aktSb0h3Wk44RGN5UEZQRDdseXQwRnV1TVpwME9tYzVJRGRYTk1xM1h4YUo3ak82MDRicG1QcmRXbklwYm5zMlhTZkRuVGt2VFBremJleVRtSG1QWGpsN2FGYWxtV3VsQ3RCbW1oem4xT2xkUDgzQQ?oc=5",
+          "source": "CTV News",
+          "published": "2026-11-26T13:28:33+00:00"
+        },
+        {
+          "title": "Carney says Pentagon's complaints about Canada haven't come up in talks with Trump - Yahoo News Canada",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWDYtUzBXemI3eHB3ZlhQc3Uxb0t3SFRhSzlrQUs3V0psYksxa2xoVWRTYlpuNUtxR0M5bG1tTEY1VDZTRjRnODBpX0Vtem1XNnlMN0g1VUN1a1pPZm8yOVRkQ0F1b2EzTkh4dEVLMU9abVAxRVdqLUd2YVpLeVJUaXRad0NVNWM?oc=5",
+          "source": "Yahoo News Canada",
+          "published": "2026-11-25T21:07:07+00:00"
+        }
+      ],
+      "rank": 6,
+      "prev_rank": 9,
+      "signal": "Avoid / underweight"
+    },
+    {
+      "key": "healthcare_aging",
+      "label": "Healthcare & aging population",
+      "vehicles": [
+        "XHC.TO",
+        "XLV"
+      ],
+      "score": 0.4,
+      "news": {
+        "articles": 100,
+        "span_days": 29.1,
+        "per_day": 3.4,
+        "momentum": 7.6,
+        "tone": -0.6
+      },
+      "macro_reasons": [],
+      "headlines": [
+        {
+          "title": "Study Examines GLP-1 Drugs in Breast Cancer Survivors - EMJ",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOcm96WmdDUW5rVTNGa2g3WmlLWi1HUjRmdGwyeklBQzFSYl9ZeEk4eVh3eHFHbVRHRUtLdExvNjctNEpLTjVYRDllNGxLSGF1SDFhMmZEbWd0NVRNSVpDWmFrOTFlNnhtWkk2ZUpSMEJOcHFoaDdfc3RpendWRF9pTmgxdTlkTm54OGowXzBDdS01b09jWk9ld2ozUQ?oc=5",
+          "source": "EMJ",
+          "published": "2026-12-02T09:03:51+00:00"
+        },
+        {
+          "title": "GLP-1 drugs linked to lower death, cancer recurrence risk in breast cancer survivors with obesity - cbs19.tv",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxONVoyY2RHNXZ5TlhvbnJyNXNGU0ZObndBczZCQUFOQXN6eDQyNkpCdDUzSlhWeGJrVDd3ZlJ4eURaeWR5ekRWRVpVV2U1TFB5M25DdWlRZVhEc090Zy11U1ZNYmxLZ3J3ZC1Sc1JtNFZkaU5Ydk9XQXpZdC1LTnBDdnN3bHEwVklPeTVrd09JQTlXZnFvX25xQXZCcTU5WXkxSlVEbjgycw?oc=5",
+          "source": "cbs19.tv",
+          "published": "2026-12-02T02:53:53+00:00"
+        },
+        {
+          "title": "People On GLP-1s Are Exposing The Weirdest, Wildest, And Worst Symptoms They Wish They'd Been Warned About - BuzzFeed",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBVY3pHaVZOR0QtWDR1OXQwSUNHWGZVTWVTS2llcDFtNEhfMV9aTHlFa29nWlJpUmNCRlVCVVBSSmEtZl80b1pWcV9aUGtEdnp6cHdmY20wb3JWaUdkbHlsTFdlRUNzTDNNU05z?oc=5",
+          "source": "BuzzFeed",
+          "published": "2026-12-02T01:31:02+00:00"
+        },
+        {
+          "title": "After GLP-1 cessation, no single strategy specifically tested after discontinuation has yet been shown to maintain weight and cardiometabolic benefits - 2 Minute Medicine",
+          "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPOGpkcHpiS3IxSUlHYTc5Tll0ZTdyQlRuTWhhUnl3UmFYS3oyQnJ4VGNGT0g2WFNldHF3NDlpVjVpSlJvSld2UXdwUDVWUmlQTUVrVlRVY2o5SmlSZDZCNzhvUmVpWXY4UnJqYmRHQnNsNEdVMTlma2pfdF8yN3NmaExjVENHWWlQT1FGU21zblFLcUM4Tks3YVFTZ1VfY04xMXdlX2lhTGtMNzlsTVZtUXdkZGZKYkdxU0MyZXMwWWQzbHFHbjVUWE9EUGxOMEVnOENaVjZWOTJmWWhSb0tKS3dDTVZreEZUb0pIMjhQV2hxai1uY2NCbFhwWE1xV255VmhpZXhma0ItUXhFMWtr?oc=5",
+          "source": "2 Minute Medicine",
+          "published": "2026-12-02T00:50:07+00:00"
+        },
+        {
+          "title": "Holiday eating can increase side effects for people on GLP-1 medications, doctor says - KNOE",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOYjFLQXBMZmJUSFpsUXEyQ3lQVHdOcEswTC1NblRoeVZUSWIybXlXN1EydUVhTVZlZURndzlVTnRrZW1nZXpLWGJEb19vWHlhZEc0aEpoU2JhYmVMejhVNzVwVG1YVFdYdEo0YU1BVWJJM2Mxc1FYVGx6YjJ0OS1xbldTN3pMZThSTUpPYWNnYTBSWVI3VkwyVkR4Y0dqaDFPMmEzZGUxakQ4MFQ0YkVv0gHDAUFVX3lxTFBpbkVYbjFIbFV2cDBSNEhnU2tfTGVGdFhWQ2hZR044TmNoUDFrWDUyQ293RkxkLVAyNnlDZjJtZUNrbjZyV2JqMzFlME80YlBmSnJPbTEwaDd3YTVkV0dQX2VSekh5NEY3QUxTVGNWT285UXdrX2tZeWVLbmlGWXZJZDBEbVltTndUNmF0VjlsT2NvZ2thVDUwVlFXWWxkT1NJc0k5MDFxQ1dvX3ZVd0ZWTXl0WVhBdmM1aHJmbVA1eG9iRQ?oc=5",
+          "source": "KNOE",
+          "published": "2026-12-02T00:49:00+00:00"
+        }
+      ],
+      "rank": 7,
+      "prev_rank": 8,
+      "signal": "Avoid / underweight"
+    },
+    {
+      "key": "energy_lng",
+      "label": "Canadian energy & LNG",
+      "vehicles": [
+        "XEG.TO",
+        "TOU.TO",
+        "ENB.TO"
+      ],
+      "score": 0.34,
+      "news": {
+        "articles": 100,
+        "span_days": 29.1,
+        "per_day": 3.4,
+        "momentum": 0.75,
+        "tone": 0.76
+      },
+      "macro_reasons": [],
+      "headlines": [
+        {
+          "title": "Canada\u2019s Oil Sands Producers Weigh Faster Expansion - Hart Energy",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZUpNX1JYMkNjTW1ua3AwY0h3c29mQ3RMY0I0b3hSME5abXhsdnpCTXRhTnVxdVNKZGZIMmVfS2RJNHBVR0VXZGx2UVEzcnRwbGhlS3EwUEpNWUNxNDhlenNhV3BRT0JsWms4ckNPMUJEMF9MemRIMDlyWEtvLTliRHNIWkh2d3FSSmVHM1RuLVJSdktMNnc1aVV3TUc4NHd0b0xXY1U1RkpSd1Vh?oc=5",
+          "source": "Hart Energy",
+          "published": "2026-12-01T22:44:41+00:00"
+        },
+        {
+          "title": "Baker Hughes Lands Major Order for LNG Canada Phase 2 Expansion - The Globe and Mail",
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZFFqbmItaFE1a2hlQURnMWczc3lmWUdFcXdDbHM3S2J5WFZDZFc2Q0VSX0xicW42T09UVGp6X3dmN2xZU0dDaHQ1ZVBucE5XVmVhNk5MT1hLNmNFcUpTWDEwMTVaa1ZXRWlYX01NUjg5Vl9mYTFiaTdtaTN3dnd6V2ZjeEFjTVZfV1lmYW81ak9vdVF5V2N6dm1CRXhiZEM3UnJ6d0x0UHRTcldLcDdmZFF6N01sdTkwQ09ad0taMUk2MzNRdTFRMTBkR1Ryd3poZHhhZENVMjBuLUlkV0hYQmRn?oc=5",
+          "source": "The Globe and Mail",
+          "published": "2026-12-01T20:26:33+00:00"
+        },
+        {
+          "title": "Natural gas prices rise as winter demand, storage and global LNG flows shape the energy market - kalkine.ca",
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZERwWmw1ZGxPUU40Mi1MVC1vWjRONzBndHMyT0NfMVhUUmFfVl9DWl9FX09vXzVYQ2RtR3NwdnF4RjB0UXFLZ0c0WjhZX2tlOHJNYVQ1dW90Zm9VZ1htcWxnZmtyUDZtaUU3S1p1a1dIdDNfZlh5Z3hyTzA3dVV3Ylg5Rk5pTEthcWRfZlFja2pHZlNpYklFeklJQmF2dEZvOS1BcElxR1k2UnVVVjdGRGRZOGZPRXBrdmFGTXVLNTZTVUtyRDVpU3J3?oc=5",
+          "source": "kalkine.ca",
+          "published": "2026-12-01T15:24:00+00:00"
+        },
+        {
+          "title": "Baker Hughes Books Four-Train Order for LNG Canada Expansion - Offshore Engineer Magazine",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdTRReFdNZEUyY01TZktyOHVMUEhZNEIwNldnNldTX0pxZ3lTMDQ2WERiZFV5V1dVQndmYWc2X0M4OGxBQUNlSkFrSmVCSlJpUENuLVljQng4SkRaeTdjMlVmX1YtZGVpSHN6VnJjYWlZbmhqeE5waXZkUWEtM3Z2eXdIRUVDaDVHQzVQajVGNUVNX0pVRUpDZWMtUHRudU0?oc=5",
+          "source": "Offshore Engineer Magazine",
+          "published": "2026-12-01T13:00:49+00:00"
+        },
+        {
+          "title": "Baker Hughes to supply modular, scalable LNG solution for LNG Canada Phase 2 - LNG Industry",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdmZJMlpFaXNGTk1TdVRTTzd2UW95N0xtZGh3cFRFZjhaV2N6RVJSUENnTmtEd1VwVHlTdG9JaW5YcUNtLVd0eThoSGpyZmRFYlJHb0s5Y0otSmRfM3BXallPR0lFbE8wbHItcmlTaDVMTlNWMk9sRmhVeDJGYXFaMWNfSGEzcGUyWHRYdHcxLVE5bkdYZU94dG1MSHN6YzQ5a1pOLXRZNkFWUVc1Y210bVRmNFhkYklKN3JocndRY3BTUWpW?oc=5",
+          "source": "LNG Industry",
+          "published": "2026-12-01T12:09:17+00:00"
+        }
+      ],
+      "rank": 8,
+      "prev_rank": 1,
+      "signal": "Avoid / underweight"
+    },
+    {
+      "key": "reits_real_estate",
+      "label": "REITs & rate-sensitive real estate",
+      "vehicles": [
+        "XRE.TO",
+        "ZRE.TO"
+      ],
+      "score": -0.4,
+      "news": {
+        "articles": 37,
+        "span_days": 23.1,
+        "per_day": 1.6,
+        "momentum": 3.89,
+        "tone": 0.6
+      },
+      "macro_reasons": [
+        "-2 rates rising"
+      ],
+      "headlines": [
+        {
+          "title": "Choice Properties Real Estate Investment Trust (CHP-UN.TO) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBZeDF0S3JoalZCbk9iQTFhRURQLWdJb3A3RDRobHlLM0FyeTN3azFXVnVZUGQ4NG9PcXFTeU5ZLU95LXBaQUhaMmZlV05FNGk0TTRKQ2pzZ2s?oc=5",
+          "source": "Yahoo! Finance Canada",
+          "published": "2026-12-02T08:21:49+00:00"
+        },
+        {
+          "title": "SmartStop Self Storage REIT Completes Investment in Strategic Storage Canada JV Fund - Inside Self-Storage",
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMXJGeTBvVmpPa1hOMHlXNk9oZVJjV2U0ZVFrZU5QM1NIb0hsOERoNEgyay13SUw2dDEtSWJhQTBLME94aTFuMlV0bEV1RHBQZVpLaERodmFndUVmRWVwRXBKYmZhNEFkdjRQZmhzVnpxdUZDRUNGa2NHTUNZckpRU2luQWlsbktXV3dYbktsZVVHc2tVUl9wTy1QUVRVdEhfM1FWcGlJTlZHTV9DWmUxb1pDZWVEU3ZteFNBU1dkNDFpOS1FOWkyZUlQUDZvc3FoWTEw?oc=5",
+          "source": "Inside Self-Storage",
+          "published": "2026-12-01T23:43:13+00:00"
+        },
+        {
+          "title": "Axia to take Plaza Retail REIT private in C$1.3bn deal - Alternatives Watch",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTndQbnRPYnRBUlJVZHRaWjUxMS11RHlUN0g2TENJaWw3ZVRZdmpOWWgtbE02Z1BLLXNJRkdHQzBKT1c0SHhlNFNYMzlfTE9uZHVTS3k3THJGRWJlSUJVZFJxMURwZVRHcHhiaFRxdHNHakVKZzNybjRHZGtuSmN5S3FDOS1FS1A2dTdWa1Z3QmtGR0Zv?oc=5",
+          "source": "Alternatives Watch",
+          "published": "2026-12-01T19:14:20+00:00"
+        },
+        {
+          "title": "Axia bags Plaza Retail REIT in $1.3bn deal after two-year pursuit - Green Street News",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTTZQYWFlcFE5LVF2VlFPbHlRaTFyUEVVQUVFeWNHdDJJNThOVjVxU1BHTlBWdmFwOGdfVHJNcjFWTlBicW5LaWdvaFk3Zm13ajFTWWZrNHNEVGh3dk0xSlBQS0lkVkQ4Q3VXQ0VHQVlBY1Qxak9ZSHlobzNFa0g4YXQ2U3BnTFpCOE9IaG1rMmt4NTNYMkI1RjBOenVWX0Nrd3hn?oc=5",
+          "source": "Green Street News",
+          "published": "2026-12-01T13:18:55+00:00"
+        },
+        {
+          "title": "Can CAPREIT (TSX:CAR.UN) Keep Its Monthly Distributions Steady as Canada's Rental Market Cools? - kalkine.ca",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQb1h4YkMyMTVta2FBNjBObEY0czJveWFGcWZMMXFBUUlHT0hEU1VMRllIUHppSjNXT25hekNpRV96TEdmSW1BQ0c2RnRqdmRRejhpcnVSWnJWWGMzRVlqWm5aSGZlSnd5Y08yV01HRi1URGJkNWIwTExGZldFcFpFVEN5NUJYaGF1M0lic0FJUWFxN3dtNFJoYlR3TWFPbkFvUUVHT1hhd25xdllIQnZ5ekNueEs2b2p5NWtpTDNEQXM0YlB3RXpFbw?oc=5",
+          "source": "kalkine.ca",
+          "published": "2026-12-01T13:04:00+00:00"
+        }
+      ],
+      "rank": 9,
+      "prev_rank": 10,
+      "signal": "Avoid / underweight"
+    },
+    {
+      "key": "bonds_duration",
+      "label": "Government bonds (duration)",
+      "vehicles": [
+        "XBB.TO",
+        "ZFL.TO"
+      ],
+      "score": -1.06,
+      "news": {
+        "articles": 100,
+        "span_days": 22.1,
+        "per_day": 4.5,
+        "momentum": 1.32,
+        "tone": 0.54
+      },
+      "macro_reasons": [
+        "-2 rates rising"
+      ],
+      "headlines": [
+        {
+          "title": "Treasury, Eurozone Bond Yields Rise on Equity Gains, Interest-Rate Hike Prospects - WSJ",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORHhZUFZsVnd4X19SU2tJYnVtUngwMmxfdGY3bFhTM2NXVWwxeEhDMFVINjVjYnRjWG1jcTlSM3l0OE5YRXh3SlB1U291RHhQUXdmNFZTVWNTVFBia0xOcG9XTmVIUWpTcTdNb1UxdjJNZWhEWGwzSXVpWDdSa3dvMkdoVjVFbmNFclhnbXFwX1ZaNWtLYkUwcjdEWFFLSEtRbkg0ZHBiT0IwNXl6UlJ5MWV5Rmk?oc=5",
+          "source": "WSJ",
+          "published": "2026-12-02T09:54:00+00:00"
+        },
+        {
+          "title": "China Bond Yields Resume Grind Lower on Weak Data, Rate-Cut Hope - Bloomberg.com",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeG5sbEJXclFiVG1pWXBaQ0EzclZvblM5cFZ5Z3JFa3ZWZzI1azU2NVBMT3lzb1ZQSUxTYzd5X29MSl9HTVlMSW12bUN2TXhrSUtqSnBfMkVFQ1lfQXhpVDFBUmo0a21nNVVsdmpSRkIweFNwTDhNQ1laNjZXTVBDYUtYSXh3SW9WRXlnWnZKY2hka2p5SXNUVzNMVTVWR0I3amduZkZNTllMaklPdGRpU01vdzE?oc=5",
+          "source": "Bloomberg.com",
+          "published": "2026-12-02T02:56:00+00:00"
+        },
+        {
+          "title": "U.S. Treasury Yields Rise on Wall Street Optimism; Eurozone Yields Shake off Lower Inflation Data - WSJ",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOellLMjExWUcwZjg1VEVPWWpEVE92VmdaUGFGb2g1OGk3VTdKWWdReE5oV0VteHlyQ2pWSXpDYnljYW1TRXdHWUhBN1FMUjhxMk1nMGp4NTB2LVNLYVZfbi00QkRrcjdkOXM1VGdrX2VRQm03amhncXhyS3BnYmU0dHJ4OGNwdjY1NTJ0YTFHMmU5NHFicWdKS1B5amRsRUdFTmZhRzdHeUFrdTVCUTEyX0R3d08zQlI4dGgteUZWX19QUQ?oc=5",
+          "source": "WSJ",
+          "published": "2026-12-01T20:03:00+00:00"
+        },
+        {
+          "title": "Bank of Canada rate path could get choppier under renewed mandate - Mortgage Professional America",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWDVkWFJzWm11SlVCWl95RElZVVhtekhuR1BOc0dyM1IxbmZYdFdmb0NUTDdBNkZNek1UMzdaNE16aFpZLVFabEw5UW5SOWxjclNhbFZTQ3VwbFJrd2pTYTdQMUVKUFIxUWg0ODNwaFdSRThWbFpMbXYweklZSEZfQUVhY1k0c3BET19sRzdmZ3BPVnhZOEN2Z3BFQ1M5TmdETlBOM0c1eDVtVnVNY1dIdnNXMW9rM3RCWGFRY1VVZkJla1dGQ3JpTzVjUXI?oc=5",
+          "source": "Mortgage Professional America",
+          "published": "2026-12-01T18:32:16+00:00"
+        },
+        {
+          "title": "CIBC expects BoC rate hike in December - Money.ca",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQc3lJTEFmTWdLNnNnZDBqUTYtQkpJWG9BR3A1bzVHeXNoQmtoeG9Zbzc3YWtsM3oteGFLRkdnV1U5UTFvX2RQRmVNWUxrQTFOWlV0bjNHVnpkQjZYQWF2M3hLN1FUXzhadFBraUtCYW9DWXJZRFZpUGxYeG5MeTFSbnF0RQ?oc=5",
+          "source": "Money.ca",
+          "published": "2026-12-01T17:51:16+00:00"
+        }
+      ],
+      "rank": 10,
+      "prev_rank": 11,
+      "signal": "Avoid / underweight"
+    },
+    {
+      "key": "gold_hard_assets",
+      "label": "Gold & precious metals",
+      "vehicles": [
+        "XGD.TO",
+        "CGL.TO",
+        "GLD"
+      ],
+      "score": -1.17,
+      "news": {
+        "articles": 100,
+        "span_days": 28.1,
+        "per_day": 3.6,
+        "momentum": 1.98,
+        "tone": -0.16
+      },
+      "macro_reasons": [
+        "-1 rates rising",
+        "-1 usd strong"
+      ],
+      "headlines": [
+        {
+          "title": "Gold price outlook: A potential major reversal puts $4,000 back on my radar - investingLive",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWE96dkEwZ19OUm5KcjQtMzZHSjlXdG55VjRPb3JVSFFhRnFpbTJPMGo5cmFLQzFtLUVSNTRVdWx2Yjl5dEhFYk5KZW82cXVXaVctT0hPcEE4VDZCeVhSY3A2OFpfTkV3VG8zWHZELVJncmZyX2hGVE8tRE5VeThreEo1M3NzVndGYVZGdWRjMndlcDQyMkhpaGRDM1YzNUpHVnl5SXRROGNXZE96Rk9qTXhn?oc=5",
+          "source": "investingLive",
+          "published": "2026-12-02T08:58:06+00:00"
+        },
+        {
+          "title": "Gold Price Forecast: Dollar Breakout Tests Recovery as Yields Climb - FXEmpire",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQnA5WFdaTF9jN3ZrLWNtZ3dBQnFVcGJSaW9PRXp3OGxnU3p1djQ2RlVGMUcxbnpOWmJkV2pQV2wxNzJXaGF4RXgyNkF2SVkwQ0t1ZHFpUi1iYmVzamQ4c0pfZi1ZLTZ0d3lJUTJlUzUxNnVtdjNMWlNSY0N2TFlaOFZDelBPcU9CYW5XcExWRmlvNGtUQXNHOVpGNEg2Q1dvdEFUS0I2ZHdwSWZEdVVsTzFyRUtBNk5Y?oc=5",
+          "source": "FXEmpire",
+          "published": "2026-12-02T04:20:00+00:00"
+        },
+        {
+          "title": "Gold price rebound: margin, capex and project timing signals for mine planners - Geomechanics.io",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcHoxX25Wb3EwQkxwNndZV1RQaHFuNVljMUh0MkxmYTRVTkRKTVNzRjVtZGtXYlZWTS1SeThhRno3M0hCRmdheGlIejRKZmFRTGRGeGZhQnhQTkNUUzNaUEFtLTh3LWJxclkzeTVEdEVSS3ZCYnRFdmtCTXY4OGZLYVZlX1p2cXBEbTFxSlB3aElUeXpJQ3FXQUlVbmgtUG5MUHdPaDRkZ1FyUE1KZy1zX0ZNRGtBdElv?oc=5",
+          "source": "Geomechanics.io",
+          "published": "2026-12-02T00:02:00+00:00"
+        },
+        {
+          "title": "Gold Price Today on December 01, 2026 - USA Today",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVHFNT0NqX3IzLVV1ZUZXdG1RYU9QVHU0ZDhfT282MWxkaUFSVGp6em45Q3NqT1ZGdllvbkV1dUhxTml0aS1xYnAzeENYUXpmY3NGdFdlZ1VRbzBnNkoxOUdqTUdDY0lwN3dTSTJnaURHY25ja1QydjB6bzhjRDcycG1RaFJhc1ZsaWJpVDhLNHpBeWJBcnJ5MWJNUC1fOHI4YzRz?oc=5",
+          "source": "USA Today",
+          "published": "2026-12-01T21:05:00+00:00"
+        },
+        {
+          "title": "Gold price rebound faces a test of investor faith - Mining.com",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1uRzNUZFZFenh1X21JSlI5cHNIdnVrcnN5V1YyR2xINFV2dEFldGhfWXc2WGNNTXA3eExLbmp2VndRRV9xcUl0MHZXZkl5cS1xWnBNdFNZVzNCMFJ6UjJhVGdWcWtSTEZVOFpQSV9sYWNJaXFUYUs3VmVpdkVQZw?oc=5",
+          "source": "Mining.com",
+          "published": "2026-12-01T21:02:05+00:00"
+        }
+      ],
+      "rank": 11,
+      "prev_rank": 12,
+      "signal": "Avoid / underweight"
+    },
+    {
+      "key": "ai_infrastructure",
+      "label": "AI infrastructure & data centres",
+      "vehicles": [
+        "XIT.TO",
+        "SMH",
+        "SRVR"
+      ],
+      "score": -1.31,
+      "news": {
+        "articles": 71,
+        "span_days": 29.1,
+        "per_day": 2.4,
+        "momentum": 0.72,
+        "tone": 0.16
+      },
+      "macro_reasons": [
+        "-1 rates rising"
+      ],
+      "headlines": [
+        {
+          "title": "World Central Tube Optical Cable - Market Analysis, Forecast, Size, Trends and Insights - IndexBox",
+          "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOMW8xbU9saUhyYmxrSl9YZVJla0hDSlZ1a1JjVm5mZy1aWmJlYnN4QWNaaVV4Q0szdG9CTmYydURjRFVpTDg5aTgyZ0Y0a2lwcGREOGdlMnA5N3ZPY1dqc3EyUnV6NnZqd1FxQVhScWNrMEt1MkRJTmg1SjdJY3h2dEVTcHl3ejhodjFyWlM0ZEFpYnc0RktKOVZfc0RESzI5SVpmZUN5eXd4eW85MGJWWkFJVGk4U0ZsOHItWTh0OF9RNW5kajNCcmdoLW1BNnc5WF93QXBFRm1jaVYtSC16NlB5SDNoeVd5NWMyVHZkODAxUDBHSzA2Uzk2QQ?oc=5",
+          "source": "IndexBox",
+          "published": "2026-12-02T04:01:04+00:00"
+        },
+        {
+          "title": "Moody\u2019s: $1tn in capex for AI buildout in 2027 amid growing debt concerns - Data Center Dynamics",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVXd2c3k2TlVWbm9VaU9ZTmY2Z2pMZGhHME5WNjdfN2hEbkJLaExySUwzblpNM3BKWVlGR1Q1RERKNE9rU19VQWxCTm9kdGtzemEzY0FsQUtOQkN1T3JQUU9yMWN1TWs4R0xaNGw5akFzdUZtZ0trNDJNVHNWVElvQ3k0VEM0SG4xcHAxQWd3SWdIZjZqRVdmWWhnN1g1NHRuZDZCRGZ3cDVHRDdGWGRianBYTkE?oc=5",
+          "source": "Data Center Dynamics",
+          "published": "2026-12-01T17:44:39+00:00"
+        },
+        {
+          "title": "Moody's Warns: Six Major US Cloud Providers' AI Capex to Top $1 Trillion Next Year, Shifting Financing Risk to Banks - BigGo Finance",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9KS25Uakk2cHlJNHhfd21jLWVnN0U3RmlmN2c2RUhzX3dxOG9lcEpGak91MmJqM2dLNFpLMFE4SGpJVEZTRlgzWXZKLVktMDkyU1VOcWlyQ3pQUHF6ckJSTy1XTlVlSzl2UWQ5Y2NNR3o5TnhOSVE?oc=5",
+          "source": "BigGo Finance",
+          "published": "2026-12-01T01:07:41+00:00"
+        },
+        {
+          "title": "Super Micro Computer Q4 Results: Stock surges 8% on Microsoft AI capex - scanx.trade",
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQVHd2WmdxS19oSm1CNkl0S2dqLUM2RXpyREllNVUyckNQYWJkUVdBVFZwaXpoWlhxeTdDajAyZVNTZzFvVmdlekEwU2ZHdUxwNy1fOWNvRWpJQTd1VEw5LVNnWDlnSnZ6ZHlyUGVmMjN6R0RicFo4d09VekVhQnRXbzc2d0FfVmUySEU1MUpSUGtCd3d0TjltMzhGX1ZIcHJJZ1VKTGZUOVJ4cHR5cmdZbW00dEpEb3hPRkRVZXJONjdOV2M?oc=5",
+          "source": "scanx.trade",
+          "published": "2026-11-30T22:53:19+00:00"
+        },
+        {
+          "title": "If AI Infrastructure Reverses, Bernstein Stress Test: 2027 Cloud Capex Could Be Cut Nearly in Half, Optical Communications Makers' EPS Could Plunge as Much as 70% - BigGo Finance",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9fUTVWZXJ1Mk5PdmlKclpQZVRkLWNaVGV5ZmtHS3Y3R3lYaDdYamloSVh1cXlhcHhPbTRTbmhHX3ZvNUl6SVpIU0NuR0lkTmJzdTFyNzNpb3BnQ2VCdllrT1N1azFXTzFsRHFTd3hCV0V6cVA0aGc?oc=5",
+          "source": "BigGo Finance",
+          "published": "2026-11-30T15:55:00+00:00"
+        }
+      ],
+      "rank": 12,
+      "prev_rank": 6,
+      "signal": "Avoid / underweight"
+    }
+  ],
+  "errors": []
+}
